@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>Benchmark Setups — PC Builder</title>
+<meta name="description" content="Build, check compatibility, and estimate performance for compact gaming PCs. Hardware benchmarks for compact setups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">⌁</span>
+      <span class="brand-text">
+        <span class="brand-name">BENCHMARK SETUPS</span>
+        <span class="brand-tag">PC BUILDER // rev 1.0</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary">
+      <a href="#builder">PC Builder</a>
+      <a href="#tools">Tools</a>
+      <a href="#compat">Compatibility</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow mono">POST // hardware detected // ready to configure</p>
+      <h1 class="hero-title">Build the small‑footprint<br> rig that still hits its numbers.</h1>
+      <p class="hero-sub">Pick real components, watch draw, cost, and estimated performance update live. Then run the compatibility check before you buy anything.</p>
+
+      <div class="hero-actions">
+        <a href="#builder" class="btn btn-primary">Start building →</a>
+        <a href="#tools" class="btn btn-ghost">Jump to calculators</a>
+      </div>
+
+      <div class="hero-readout mono" id="heroReadout" aria-hidden="true">
+        <div class="readout-row"><span>EST. DRAW</span><span class="rv" id="hrWatt">0 W</span></div>
+        <div class="readout-row"><span>GAMING INDEX</span><span class="rv" id="hrScore">0 / 100</span></div>
+        <div class="readout-row"><span>BUILD COST</span><span class="rv" id="hrCost">$0</span></div>
+        <div class="readout-bar"><span id="hrBar" style="width:0%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILDER ============ -->
+  <section class="builder" id="builder">
+    <div class="section-head">
+      <p class="eyebrow mono">01 // configurator</p>
+      <h2>Pick your parts</h2>
+      <p class="section-sub">Every slot updates the readout on the right in real time. Nothing here is submitted anywhere — it all runs in your browser.</p>
+    </div>
+
+    <div class="builder-grid">
+      <div class="slots" id="slots"><!-- injected by script.js --></div>
+
+      <aside class="summary-panel" id="summaryPanel">
+        <div class="summary-head">
+          <h3 class="mono">LIVE READOUT</h3>
+          <span class="dot" id="liveDot"></span>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-row">
+            <span>Estimated power draw</span>
+            <span class="mono val" id="sumWatt">0 W</span>
+          </div>
+          <div class="summary-row">
+            <span>Recommended PSU</span>
+            <span class="mono val" id="sumPsu">—</span>
+          </div>
+          <div class="summary-row">
+            <span>Gaming index</span>
+            <span class="mono val" id="sumScore">0 / 100</span>
+          </div>
+          <div class="summary-row">
+            <span>Bottleneck</span>
+            <span class="mono val" id="sumBottleneck">—</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total cost</span>
+            <span class="mono val" id="sumCost">$0</span>
+          </div>
+        </div>
+
+        <div class="score-meter">
+          <div class="score-meter-labels mono"><span>CPU‑bound</span><span>Balanced</span><span>GPU‑bound</span></div>
+          <div class="score-meter-track"><span class="score-meter-fill" id="meterFill"></span><span class="score-meter-needle" id="meterNeedle"></span></div>
+        </div>
+
+        <div class="compat-flags" id="compatFlags"><!-- injected --></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ COMPATIBILITY DETAIL ============ -->
+  <section class="compat" id="compat">
+    <div class="section-head">
+      <p class="eyebrow mono">02 // compatibility check</p>
+      <h2>Will it actually fit together?</h2>
+      <p class="section-sub">Socket, memory type, form factor, GPU clearance, and cooler headroom — checked against the parts you picked above.</p>
+    </div>
+    <div class="compat-grid" id="compatGrid"><!-- injected --></div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="tools" id="tools">
+    <div class="section-head">
+      <p class="eyebrow mono">03 // standalone tools</p>
+      <h2>Quick calculators</h2>
+      <p class="section-sub">Don't need the full builder? Run a single number.</p>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <h3 class="mono">PSU headroom</h3>
+        <p>Enter your system's estimated draw to get a recommended PSU wattage with safety margin.</p>
+        <label class="tool-label" for="psuInput">System draw (W)</label>
+        <input type="number" id="psuInput" class="tool-input" min="0" step="10" placeholder="e.g. 320">
+        <div class="tool-result mono" id="psuResult">— W recommended</div>
+      </div>
+
+      <div class="tool-card">
+        <h3 class="mono">FPS headroom estimate</h3>
+        <p>Rough relative FPS estimate for a resolution/target tier, based on your build's gaming index above.</p>
+        <label class="tool-label" for="resSelect">Target resolution</label>
+        <select id="resSelect" class="tool-input">
+          <option value="1080">1080p</option>
+          <option value="1440">1440p</option>
+          <option value="2160">4K</option>
+        </select>
+        <div class="tool-result mono" id="fpsResult">Configure a build first</div>
+      </div>
+
+      <div class="tool-card">
+        <h3 class="mono">Price‑per‑performance</h3>
+        <p>Cost of your current build divided by its gaming index — lower is better value.</p>
+        <div class="tool-result mono" id="pppResult">Configure a build first</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT (from benchmarksetups.com) ============ -->
+  <section class="about" id="about">
+    <div class="section-head">
+      <p class="eyebrow mono">04 // the mission</p>
+      <h2>About us</h2>
+    </div>
+
+    <div class="about-intro">
+      <p>Hi, I'm Fasih. As an Information Technology student, I spend my days neck-deep in hardware specs, code, and system optimization. I built Benchmark Setups because I was tired of generic, surface-level tech advice. When you are trying to squeeze every last frame out of a game, or trying to find the exact peripherals that won't bottleneck your performance, "good enough" doesn't cut it. You need raw data, real-world testing, and configurations that actually work.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <span class="about-icon mono">01</span>
+        <h3>Unbiased reviews</h3>
+        <p>Tested and analyzed for real-world daily driving and competitive gameplay. If we recommend it, we've researched, tested, or genuinely believe it will deliver value to your build.</p>
+      </div>
+      <div class="about-card">
+        <span class="about-icon mono">02</span>
+        <h3>Performance optimization</h3>
+        <p>Maximum FPS and low latency. Step-by-step guides on squeezing every last frame from your games, tweaking configurations, and unlocking performance bottlenecks.</p>
+      </div>
+      <div class="about-card">
+        <span class="about-icon mono">03</span>
+        <h3>Clean setup blueprints</h3>
+        <p>Because your desk should look as good as it performs. Discover refined cable management techniques, lighting strategies, and peripheral layouts that balance form and function.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT (from benchmarksetups.com) ============ -->
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <p class="eyebrow mono">05 // let's talk tech</p>
+      <h2>Contact us</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p>Got a question about a recent PC build, need help optimizing your emulator settings, or just want to talk hardware? I am always down to connect with fellow enthusiasts.</p>
+        <p><strong>For brands &amp; partnerships:</strong> if you have hardware, peripherals, or software you'd like tested and reviewed on Benchmark Setups, please reach out with your pitch. I focus on honest, data-driven reviews that provide real value to my readers.</p>
+        <p class="contact-email-line">📧 <a href="mailto:fasihu808@gmail.com">fasihu808@gmail.com</a></p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <label class="tool-label" for="cfName">Your name</label>
+        <input type="text" id="cfName" name="name" class="tool-input" required>
+
+        <label class="tool-label" for="cfEmail">Your email</label>
+        <input type="email" id="cfEmail" name="email" class="tool-input" required>
+
+        <label class="tool-label" for="cfSubject">Subject</label>
+        <input type="text" id="cfSubject" name="subject" class="tool-input" required>
+
+        <label class="tool-label" for="cfMessage">Your message (optional)</label>
+        <textarea id="cfMessage" name="message" class="tool-input" rows="4"></textarea>
+
+        <button type="submit" class="btn btn-primary" id="cfSubmit">Send message →</button>
+        <p class="contact-note mono" id="cfNote">Opens your email client, addressed to fasihu808@gmail.com.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand mono">BENCHMARK SETUPS</div>
+    <p class="footer-disclosure">Some links on this website are affiliate links. We may earn a commission at no extra cost to you. All performance figures on this page are original estimates for planning purposes, not lab-measured benchmarks.</p>
+    <nav class="footer-nav">
+      <a href="#builder">PC Builder</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <p class="footer-copy">© 2026 Benchmark Setups. All rights reserved.</p>
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑ top</button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
